@@ -1,2 +1,2 @@
-* [Home](Home.md)
-  * [Home/Linux](Linux.md)
+* [Home](Home)
+  * [Home/Linux](Linux)
