@@ -40,3 +40,18 @@ function fib(n)
   return prev
 end
 ```
+* 包管理
+```lua
+> function dir(a) keys = ""; for k, _ in pairs(a) do keys = keys .. "," .. k; end print(keys) end
+> dir(package)
+,searchers,loadlib,loaded,path,config,cpath,searchpath,preload
+> dir(package.loaded)
+,package,table,bit32,os,math,_G,string,debug,utf8,coroutine,io
+>
+```
+package.loaded记录了当前已经require的package名称; 
+package.path以及package.cpath定义了当前lua执行require的时候, 需要搜索的路径, 如果名字相同, lua会优先在path找纯lua的库, 再在cpath中找c extend.
+
+LUA_PATH: 是一个定义package.path的环境变量, 会完全覆盖package.path
+
+搜索一个库: ```package.searchpath("cjson", package.path .. ";" .. package.cpath)```
