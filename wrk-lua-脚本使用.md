@@ -1,4 +1,4 @@
-## lua 语法简介:
+## 1. lua 语法简介:
 * 基本数据类型包括了8种:
   * boolean
   * string
@@ -55,3 +55,63 @@ package.path以及package.cpath定义了当前lua执行require的时候, 需要�
 LUA_PATH: 是一个定义package.path的环境变量, 会完全覆盖package.path
 
 搜索一个库: ```package.searchpath("cjson", package.path .. ";" .. package.cpath)```
+
+
+## 2. wrk中的lua脚本
+### 2.1 涉及到的几个api
+* setup(thread): 每一个thread将会执行一次, 执行的环境是全局之外的一个环境
+* init(): 每一次thread setup完之后调用, 环境是thread 自带的环境; init中定义变量名的时候, 会给thread的环境写入一个变量名的key, 可以直接在request, reponse 中直接使用变量名
+* request() --> return http : 每次http请求调用搞一次
+* reponse(status, header, body): 每次成功收到回包调用一次
+* done(summary, lantency, requests): 压测结束的时候调用, 环境是全局的
+
+### 2.2 thread userdata的几个api
+* thread.addr : 当前thread使用的ip:port地址
+* thread:set(name, value): 向thread的环境中写入name = value
+* thread:get(name): 从thread的环境中获得名为name的环境变量
+* thread:stop() : 结束当前thread
+
+### 2.3 wrk package
+可以在init, response, request中使用wrk.thread 获得当前运行该还是的thread
+
+demo:
+```lua
+threads = {}
+function dir(module)
+    for k, v in pairs(module)
+    do
+        print(k, v)
+    end
+end
+
+counter = {}
+
+function setup(thread)
+    table.insert(threads, thread)
+end
+
+function init()
+    wrk.thread:set("d", counter)
+end
+
+function request()
+    return wrk.request()
+end
+
+function response(status, headers, body)
+    if d[status] == nil then d[status] = 1;
+    else
+        d[status] = d[status] + 1
+    end
+end
+
+function done(summary, latency, requests)
+    for i, thread in ipairs(threads)
+    do
+        for k, v in pairs(thread:get("d"))
+        do
+            print(i, k, v)
+        end
+    end
+end
+```
