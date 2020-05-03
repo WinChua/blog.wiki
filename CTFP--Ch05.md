@@ -24,3 +24,6 @@
 
 * Duality:
   * with a category on hand, you can construct another category by keeping all the objs and reversing the arrow bewteen objs.
+```
+$ a = a + c $
+```
