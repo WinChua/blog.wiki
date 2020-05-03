@@ -21,6 +21,13 @@
      * Single object in the category with one and only one morphism coming to it from the other object in the category.
      * e.g
         * unit in Haskell; void in C++
+  * Products
+     * pre knowledge: all we can say about product is just two projection function which extract different components of it
+     * pattern defined by the projection: 
+$$
+p :: c \to a \\\\
+q :: c \to b
+$$
 
 * Duality:
   * with a category on hand, you can construct another category by keeping all the objs and reversing the arrow bewteen objs. Suppose that the original category is C, and we can define the opposite category $C^{op}$ by just reversing the arrow. That is for the original morphism $ f :: a \to b , g :: b \to c $ and their composition $ h :: a \to c $ with $ h = g \cdot f $, by reversing the arrow we have $ f^{op} :: b \to a, g^{op} :: c \to b, h^{op} :: c \to a $ with $ h^{op} :: f^{op} \cdot g^{op} $, put them all together.
