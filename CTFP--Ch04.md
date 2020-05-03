@@ -9,7 +9,8 @@ The starting point is our regular Category. Leave all the types as object, refin
   2. redefined the way of composition of the morphism;
 
 1st point:
-  in the regular category, the morphism between int to bool is the function with func(int):bool signature, but in kleisli category, the morphism between int to bool is func(int): (bool, type derived from some monoid). 
+  in the regular category, the morphism between int to bool is the function with func(int):bool signature, 
+but in kleisli category, the morphism between int to bool is func(int): (bool, type derived from some monoid). 
 
 2nd point:
   in the regular category, the composition of morphism is : composition(f, g) = f . g, while in kleisli category, the composition between f and g maybe defined as:
