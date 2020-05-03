@@ -17,3 +17,4 @@ but in kleisli category, the morphism between int to bool is func(int): (bool, t
     c(f, g) = lambda i: x0, x1 = g(i); y0, y1 = f(x0); y0, mappend(x1, y1)
     where x1, y1 belongs the set derived from the monoid
 ```
+writer category重新定义了morphism以及morphism之间的组合方式, 让side effect在不同的函数之间进行传递
