@@ -40,7 +40,7 @@ $$
      * definition: A product of a and b is the object c equipped with two projection such that for any object c' equipped with two projection there must be a unique morphism from c' to c that factorizes the projection of c'.
      * factorization:
 $$
-factorization :: (c \to a) -> (c \to b) -> (c \to (a, b))
+factorization :: (c \to a) -> (c \to b) -> (c \to (a, b)) \\\\
 factorization p q = \\ x -> (p x, q x)
 $$
 * Duality:
