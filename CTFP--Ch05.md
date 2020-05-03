@@ -75,3 +75,9 @@ $$
 f . g = id_A \\\\
 g . f = id_B
 $$
+
+* Asymmetry:
+   * initial object vs terminal object:
+   * product vs coproduct
+   * product with terminal object ==> multiply
+   * coproduct with initial object ==> sum
