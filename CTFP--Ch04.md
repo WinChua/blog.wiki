@@ -18,3 +18,8 @@ but in kleisli category, the morphism between int to bool is func(int): (bool, t
     where x1, y1 belongs the set derived from the monoid
 ```
 writer category重新定义了morphism以及morphism之间的组合方式, 让side effect在不同的函数之间进行传递
+
+* Kleisli Category
+Kleisli Category is a category based on a monad. Kleisli Category has the types as objects. Morphism from Type A to Type B are functions that go from A to a type derived from B using the particular embellishment.
+
+The embellishment is an endofunctor in a category.
