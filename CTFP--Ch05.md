@@ -43,6 +43,23 @@ $$
 factorization :: (c \to a) -> (c \to b) -> (c \to (a, b)) \\\\
 factorization p q = \\ x -> (p x, q x)
 $$
+ a object with the factorization function will get the Cardesian product of a and b, so the object c is the product of a and b;
+
+  * Coproducts: which is the reverse version of product
+     * pattern: object c equipped with two injection
+$$
+i :: a \to c \\\\
+j :: b \to c
+$$
+     * ranking: for two object c and c' who satify the pattern above, if there is a morphism from c to c' which satify
+$$
+i :: a \to c, j :: b \to c \\\\
+i' :: a \to c', j' :: b \to c' \\\\
+m :: c \to c' \\\\
+i' :: m . i,
+j' :: m . j
+$$
+
 * Duality:
   * with a category on hand, you can construct another category by keeping all the objs and reversing the arrow bewteen objs. Suppose that the original category is C, and we can define the opposite category $C^{op}$ by just reversing the arrow. That is for the original morphism $ f :: a \to b , g :: b \to c $ and their composition $ h :: a \to c $ with $ h = g \cdot f $, by reversing the arrow we have $ f^{op} :: b \to a, g^{op} :: c \to b, h^{op} :: c \to a $ with $ h^{op} :: f^{op} \cdot g^{op} $, put them all together.
 $$
