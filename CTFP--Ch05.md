@@ -23,7 +23,4 @@
         * unit in Haskell; void in C++
 
 * Duality:
-  * with a category on hand, you can construct another category by keeping all the objs and reversing the arrow bewteen objs.
-```
-$ a = a + c $
-```
+  * with a category on hand, you can construct another category by keeping all the objs and reversing the arrow bewteen objs. Suppose that the original category is C, and we can define the opposite category $C^{op}$ 
