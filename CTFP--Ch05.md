@@ -28,3 +28,11 @@ $$
 f :: a \to b, g :: b \to c, h :: a \to c = g \cdot f \\\\
 f^{op} :: b \to a, g^{op} :: c \to b, h^{op} :: c \to a = f^{op} \cdot g^{op}
 $$
+
+* Isomorphisms
+  * isomorphic objects look the same, it means that every part of one object coresponds to ssome part of another object in a one-to-one mapping. 
+  * isomorphic from morphism view: an isomorphism is an ivertible morphism, we can understand it in terms of composition and identity. if f is the invertion of g, then:
+$$ 
+f . g = id_A \\\\
+g . f = id_B
+$$
