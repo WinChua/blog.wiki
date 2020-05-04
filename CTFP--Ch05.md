@@ -110,3 +110,11 @@ the equalation above has a nice interpretation:  the element picked by p from th
     * the relationship between embed, collapse, surjective and injective
         * if surjective, there is no embed
         * if injective, there is no collapse
+
+
+## 随笔
+category屏蔽调用obj内部的细节,我们只能够从obj与obj之间的关系来描述一些特定的对象,由此引出了category的universal construction用于勾勒出某些特定的obj. 该方法有两个步骤:  1. 给定某个特别的pattern; 2. 在符合pattern的对象中定义某种ranking, 选出极值. 随后给出了Set Category中几种对象的构造过程， 包括了: 1. initial object; 2. terminal object; 3. product; 4. coproduct; 并阐述了对偶构造的方法, 指出了initial object 与terminal object 以及 product与coproduct之间的duality; 同时, 由于initial object以及terminal object 并不是唯一的, 但是在isomorphism的意义上是唯一的,也就是两个对象之间存在这一一映射的关系, 并且在identity以及composition的角度上面解释了isomorphic的意义; 随后,本章阐述了虽然initial obj与terminal obj 以及 product与coproduct可以通过reverse category中的arrow得来，但是得到的obj的行为表现却是非对称的, 这种非对称来自于几个方面：
+
+1. unit 在 product中的作用
+2. 函数在定义域以及值域上面定义要求的不一致；
+3. 函数在单射, 满射上面的要求不一样
