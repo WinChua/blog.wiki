@@ -41,4 +41,18 @@ $$
     Does it hold for product and sum types? ==> Does $(a, Either\ b\ c)$ isomorphic to $(a\ Either\ b, a\ Either\ c)$
 
   * rig or semiring is the name for such interwined monoids. It's not a full ring, because we can't define subtraction of types. And the name "rig" is for "ring without an n(negative)"
+  * data List a = Nil | Cons a List a
+$$
+  x = 1 + a * x \\\\
+  x = 1 + a * (1 + a * x) = 1 + a + a * a * x
+$$
+which is a infinite sum of the product of a
+  *  logic _and_ and _or_ also form a rig. the mapping between logic and type is showed below.
+
 ## 随笔
+第六章的内容也不多, 主要在讲的内容是, Set这个category可以有两种方式被认为是monoid:
+* Set中的每一个set作为操作数, product作为二元操作符, ()作为单位元
+* Set中的每一个set作为操作数, sum作为二元操作符, Void 作为单位元
+上面的每一个二元操作符都是以类型(set)作为操作数, 产生一个新的类型, 也就是说新的类型可以通过product以及sum操作的组合产生. 可以使用类型变量来演算这种操作的过程, 因此称为抽象代数类型;
+
+product以及sum这两种交互在一起的monoid的结构被称为半环, 没有negative的环
