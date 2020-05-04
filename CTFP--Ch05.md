@@ -81,3 +81,32 @@ $$
    * product vs coproduct
    * product with terminal object ==> multiply
    * coproduct with initial object ==> sum
+   * it's the singleton set make the difference between product and coproduct; remember the pattern and the ranking of product, if we choose unit type as the candidate for the product pattern,  for the reason that product type is the universal one, there must be a morphism from unit type to product type and the morphism will choose a particular pair of the product type. Beside, that two projection equipped with the unit type could be factorizated by m:
+$$
+p = fst . m
+q = snd . m
+$$
+if you apply () to both side you wiil get
+$$
+p () = fst ( m () )
+q () = snd ( m () )
+$$
+the equalation above has a nice interpretation:  the element picked by p from the first set is the first component of the pair picked by m from the product, the same as q and the element picked from the second set.
+    * while there is no such interpretation for coproduct, if you choose unit as another candidate, there is no such nice interpretation. you may say we should choose initial object as our candidate, but don't forget morphism could only come from but not go into initial object.
+    * it's not the intrinsic property of sets but the property of function who make such difference and which we use as morphism in Set. Functions are **asymmetric**
+    * The asymmetric of function shows in two aspect:
+        * the asymmetric between domain and codomain:
+            1. domain: for every element in the domain, the function should have definition on it. 
+            2. codomain: while for codomain, there is not such restriction. Any domain that containes all the value a function will output could be the codomain of that function. 
+            3. There are two situiations:
+               3.1 embed: if domain is smaller than codomain, then it's called embed;
+               3.2 collapse: if the codomain is smalle than domain, then it's called collapse;
+            
+        * the asymmetric arise from the mapping between input and output:
+            1. the definition of function allow the situiation that two values from domain are mapped into the same value in the same codomain; but forbidded that two values in the codomain are mapped by the same value in domain.
+            2. surjective: for every value in codomain, there must a value from domain map to;
+            3. injective: there are no two value in domain mapped into the  same value in codomain
+
+    * the relationship between embed, collapse, surjective and injective
+        * if surjective, there is no embed
+        * if injective, there is no collapse
