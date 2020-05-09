@@ -6,6 +6,6 @@
   ```
     ORIGIN的作用是将rpath的搜索路径设置为可执行文件
     运行时相对路径, 类似于bash的
-    cur_dir = `dirname $0`
+    cur_dir=`dirname $0`
     cd ${cur_dir}
   ```
