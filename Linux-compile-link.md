@@ -10,7 +10,7 @@
     cd ${cur_dir}
   ```
   eg
-  ```
+```bash
 % gcc main.c && patchelf --print-needed a.out
 libc.so.6
 % patchelf --add-needed libhello.so a.out
@@ -19,7 +19,7 @@ libhello.so
 libc.so.6
 % ldd -r a.out
     linux-vdso.so.1 =>  (0x00007ffdd8372000)
-    /'$'LIB/libonion.so => /lib64/libonion.so (0x00007f15dd624000)
+    /$LIB/libonion.so => /lib64/libonion.so (0x00007f15dd624000)
     libhello.so => not found
     libc.so.6 => /lib64/libc.so.6 (0x00007f15dd147000)
     libdl.so.2 => /lib64/libdl.so.2 (0x00007f15dcf43000)
@@ -46,5 +46,5 @@ $ORIGIN/lib
     libc.so.6 => /lib64/libc.so.6 (0x00007f952646f000)
     libdl.so.2 => /lib64/libdl.so.2 (0x00007f952626b000)
     /lib64/ld-linux-x86-64.so.2 (0x00007f9526a35000)
-  ```
+```
   gcc -Wl,-rpath,'$ORIGIN/lib' main.c
