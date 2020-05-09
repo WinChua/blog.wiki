@@ -19,7 +19,7 @@ libhello.so
 libc.so.6
 % ldd -r a.out
     linux-vdso.so.1 =>  (0x00007ffdd8372000)
-    /$LIB/libonion.so => /lib64/libonion.so (0x00007f15dd624000)
+    /'$'LIB/libonion.so => /lib64/libonion.so (0x00007f15dd624000)
     libhello.so => not found
     libc.so.6 => /lib64/libc.so.6 (0x00007f15dd147000)
     libdl.so.2 => /lib64/libdl.so.2 (0x00007f15dcf43000)
