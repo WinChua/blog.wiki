@@ -83,12 +83,12 @@ $$
    * coproduct with initial object ==> sum
    * it's the singleton set make the difference between product and coproduct; remember the pattern and the ranking of product, if we choose unit type as the candidate for the product pattern,  for the reason that product type is the universal one, there must be a morphism from unit type to product type and the morphism will choose a particular pair of the product type. Beside, that two projection equipped with the unit type could be factorizated by m:
 $$
-p = fst . m
+p = fst . m \\\\
 q = snd . m
 $$
 if you apply () to both side you wiil get
 $$
-p () = fst ( m () )
+p () = fst ( m () ) \\\\
 q () = snd ( m () )
 $$
 the equalation above has a nice interpretation:  the element picked by p from the first set is the first component of the pair picked by m from the product, the same as q and the element picked from the second set.
