@@ -41,7 +41,7 @@ $$
      * factorization:
 $$
 factorization :: (c \to a) -> (c \to b) -> (c \to (a, b)) \\\\
-factorization p q = \\ x -> (p x, q x)
+factorization\ p\ q = \\ x -> (p x, q x)
 $$
  a object with the factorization function will get the Cardesian product of a and b, so the object c is the product of a and b;
 
