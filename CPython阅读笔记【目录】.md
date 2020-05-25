@@ -1,3 +1,3 @@
 1. [CPython编译过程记录](CPython编译过程记录)
-
-docker run --cap-add=SYS_PTRACE --security-opt seccomp=unconfined --name cpython -it --detach-keys="ctrl-@" winchua/cpython bash
+2. [CPython开发环境](CPython开发环境)
+3. [CPython import](CPython import)
