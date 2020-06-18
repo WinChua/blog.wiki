@@ -39,7 +39,7 @@
 1. Atomicity: 使用Embed保证单个文档写操作的原子性; 使用事务保证多个文档更新的原子性;
 
 2. [Sharding](https://docs.mongodb.com/manual/sharding/): mongo提供的水平扩展能力, 将一个collection的中的文档分不到不同的mongod中;
-    * [shard key](https://docs.mongodb.com/manual/core/sharding-shard-key/#shard-key): 文档根据shard key决定要存储在哪一个mongod中
+    * [shard key](https://docs.mongodb.com/manual/core/sharding-shard-key/#shard-key): 文档根据shard key决定要存储在哪一个mongod中; shard key可以是一个建了索引的field,或者组合field, 但必须确保collection的所有document包含这个field. 
 
 3. Indexes: 使用索引来提升性能
     * 通常需要在进场查询的field上面简历索引; mongo
