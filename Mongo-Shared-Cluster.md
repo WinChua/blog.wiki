@@ -37,3 +37,12 @@
 rs.status()
 rs.initiate()
 ```
+## 总结
+mongo集群的部署涉及到三个组件的部署, 一般这些组件都是通过replicationSet进行部署的;
+首先需要一个configsrv, 用来保存集群的元数据信息, 包括有什么shard被加入到了集群中,有什么db,collection已经被shard了;
+其次需要一些mongod replicationSet组成的shard;
+启动mongos之后, 在mongos中执行添加shard的操作;
+mongos的启动需要配置configsrv的地址,让mongos保存集群的状态以及相应的数据;
+
+
+
