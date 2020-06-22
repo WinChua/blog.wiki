@@ -9,7 +9,7 @@ for ip [lrange $argv 0 $argc] {
 ```
 * 循环
 ```bash
-for number { 1 2 3 4 5 } {
+foreach number { 1 2 3 4 5 } {
    puts ${number}
 }
 
