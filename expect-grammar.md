@@ -25,3 +25,29 @@ if { "$test" == "apple" } {
         puts "not apple"
 }
 ```
+
+## 例子
+1. 登录所有ip
+```bash
+spawn tmux
+sleep 0.2
+foreach ip [lrange $argv 1 $argc] {
+    send \02
+    send %
+    sleep 0.05
+}
+
+sleep 0.5
+
+foreach ip [lrange $argv 0 $argc] {
+    send \02
+    send o
+    send "es ${ip}\r"
+    sleep 0.05
+}
+
+send \02
+send ":set synchronize-panes\r"
+
+interact
+```
