@@ -51,3 +51,32 @@ send ":set synchronize-panes\r"
 
 interact
 ```
+* 登录
+```
+#! /usr/bin/env expect
+
+set aip [lindex $argv 0]
+
+set alia [lindex $argv 1]
+
+set passwd [ exec bash /data/home/yongcai/expect/qip.sh ${aip} ]
+
+spawn ssh user_00@${aip}
+expect {
+"yes/no" {send "yes\r";exp_continue}
+"assword" { send "${passwd}\r"}
+}
+expect {
+"user_00" {send "IP=\$\(ifconfig eth1|awk '/inet / {print \$2}'\)\r"}
+}
+
+expect {
+"user_00" {send "export PS1=\"\[\\u@\(${alia}:\$IP)\ \\W]$ \"\r" }
+}
+##expect {
+##"user_00" {send "export PS1=\"[\\u@\\h\(\\[\\e[31m\\]$IP\\[\\e[m\\]) \\W]\\$ \"\r"}
+##}
+interact
+#send "IP=\$(ifconfig eth1|awk '/inet / {print \$2}')\r"
+#send "export PS1=\"[\u@\h(\[\e[31m\]$IP\[\e[m\]) \W]\\$ \"\r"
+```
