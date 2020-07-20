@@ -21,3 +21,12 @@ db.hello.createIndex({"createAt": 1}, {"expireAfterSeconds": 60})
 db.hello.insert({"uin": 1934203186, "createAt": new Date()})
 ```
 mongo文档过期删除策略: mongo会有一个后台线程, 默认是每分钟执行一次, 可能会存在某些document过期了,但是某一段时间还是生效的
+
+## 2. 查看分片相关统计操作
+
+```bash
+db.table.stats().shards : 查看某个table下分片情况是否
+sh.shardCollection("test.hello", {uin: 1}, true) : 对test.hello进行分片, 指定uin作为分片key, true表示uin是一个唯一索引;
+db.table.getIndexes() : 查看table下的所有索引情况;
+db.runCommand({shardcollection:"test.taginfo", unique: true, key: {uin:1} }) : 也是对某个table进行分片的操作, 需要先使用use admin命令切换到admin下
+```
