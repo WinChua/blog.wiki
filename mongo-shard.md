@@ -1,3 +1,3 @@
 ## Shard说明
-* hashed shard
-* range shard
+* [hashed shard](https://docs.mongodb.com/manual/core/hashed-sharding/)
+* [range shard](https://docs.mongodb.com/manual/core/ranged-sharding/)
