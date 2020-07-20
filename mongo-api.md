@@ -23,13 +23,15 @@ db.hello.insert({"uin": 1934203186, "createAt": new Date()})
 mongo文档过期删除策略: mongo会有一个后台线程, 默认是每分钟执行一次, 可能会存在某些document过期了,但是某一段时间还是生效的
 
 ## 2. 查看分片相关统计操作
-
 ```bash
 db.table.stats().shards : 查看某个table下分片情况是否
-[sh.shardCollection](https://docs.mongodb.com/manual/core/sharding-shard-key/#shard-key-indexes)("test.hello", {uin: 1}, true) : 对test.hello进行分片, 指定uin作为分片key, true表示uin是一个唯一索引;
+sh.shardCollection("test.hello", {uin: 1}, true) : 对test.hello进行分片, 指定uin作为分片key, 1 表示升序索引, "hashed"表示hash索引, true表示uin是一个唯一索引;
 如果需要进行shard操作的table非空, 那么需要手动创建需要的索引. 如果是空的, 命令会自动为你创建一个索引;
 db.table.getIndexes() : 查看table下的所有索引情况;
 db.runCommand({shardcollection:"test.taginfo", unique: true, key: {uin:1} }) : 也是对某个table进行分片的操作, 需要先使用use admin命令切换到admin下
 db.printShardingStatus()
-
 ```
+### 2.1 进行分片操作的一些注意事项:
+1. [索引相关](https://docs.mongodb.com/manual/core/sharding-shard-key/#shard-key-indexes)
+对于每一个需要进行shard操作的collection来说, 都需要一个索引来支持shard key;  可以是某个作为shard key的索引, 也可以是某个以shard key作为prefix的复合索引;
+同时如果一个集合已经存在数据,那么需要手动创建索引来作为shard key, 否则, 可以让mongo在shard的时候自动创建索引 ;
