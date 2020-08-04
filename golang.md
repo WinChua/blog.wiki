@@ -25,5 +25,9 @@ type Writer interface {
 3. 如果返回n < len(p),  则err也一定不为nil
 * bufio
 
+
+### 摘录：
+> bytes, strings 一个很重要的作用就是将string以及[]byte适配了io.Writer,io.Reader的接口, 让一些包能够像操作文件一样操作内存数据
+> 在线上代码中很少使用bytes.Bytes, 因为已经有了另外一个包bufio实现对应的功能了.
 ### reference
 [1] [walkthrouth-bytes-strings](https://medium.com/go-walkthrough/go-walkthrough-bytes-strings-packages-499be9f4b5bd)
