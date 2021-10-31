@@ -4,7 +4,7 @@
   * string
   * number
   * nil
-  * table
+  * table: {ok="OK"}; t={}, t.ok="OK"
   * function
   * thread
   * userdata
@@ -22,7 +22,7 @@
 > start, end, step = 0, 10, 1
 > for i = start, end, step do print(i); end;
 > i = 0
-> while i < 10; do print(i); i = i + 1; end
+> while i < 10 do print(i); i = i + 1; end
 > repeat i = i - 1; print(i) ; until i <= 0 
 ```
 
