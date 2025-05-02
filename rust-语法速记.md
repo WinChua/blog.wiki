@@ -1,4 +1,4 @@
-* variable && mutability
+## variable && mutability
 ```
 fn main() {
   let x = 5; // 不可变
@@ -8,12 +8,12 @@ fn main() {
   x = 9;
 }
 ```
-* const
+## const
 ```
 const three : u32 = 32;
 ```
 
-* compound type
+## compound type
 - tuple type
 ```rust
 let x = (1, 2); // rust 会进行类型推导, x: (i32, i32)
