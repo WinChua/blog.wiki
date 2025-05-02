@@ -28,3 +28,50 @@ let a = [1,2,3,4,5];
 let a = [3; 5];
 println!("a[0] is {}", a[0]);
 ```
+
+## function
+```rust
+fn func(x: i32, mut y: i32) -> i32 {
+    x + y
+}
+```
+* statement && expression
+```
+fn func(x: i32, mut y: i32) -> i32 {
+    y = x * y + 32; // statement
+    x + y // expression, it also used as the return value for the func
+}
+
+```
+
+## control flow
+* while 用于循环控制副作用, loop用于产生值
+* if expression
+```
+let x = if arg > 5 { "gt5" } else { "lt5" };
+```
+* repeats with **loop**, loop 可以用作expression, 用break 返回值
+```
+let mut y = 32;
+'up: loop {
+    y -= 1;
+    if y <= 0 {
+        break 'up;
+    }
+}
+y = 32;
+let data = loop {
+    y -= 1;
+    if y <= 0 {
+        break 42;
+    }
+}
+```
+* conditional loop with **while**, while 不可用作表达式, 返回 ()
+```
+let mut y = 32;
+while y > 0 {
+ y -= 1;
+}
+```
+* loop through collection with **for**
