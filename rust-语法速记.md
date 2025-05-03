@@ -75,3 +75,19 @@ while y > 0 {
 }
 ```
 * loop through collection with **for**
+
+## mut的使用
+<h3 style="font-weight: var(--ds-font-weight-strong); font-size: calc(var(--ds-md-zoom)*16px); line-height: 1.5; margin: calc(var(--ds-md-zoom)*16px)0 calc(var(--ds-md-zoom)*12px)0; color: rgb(64, 64, 64); font-family: DeepSeek-CJK-patch, Inter, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans&quot;, Ubuntu, Cantarell, &quot;Helvetica Neue&quot;, Oxygen, &quot;Open Sans&quot;, sans-serif; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;"><strong>总结表</strong></h3><div class="markdown-table-wrapper" style="overflow-x: auto; color: rgb(64, 64, 64); font-family: DeepSeek-CJK-patch, Inter, system-ui, -apple-system, &quot;system-ui&quot;, &quot;Segoe UI&quot;, Roboto, &quot;Noto Sans&quot;, Ubuntu, Cantarell, &quot;Helvetica Neue&quot;, Oxygen, &quot;Open Sans&quot;, sans-serif; font-size: 16.002px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+上下文 | 示例 | 作用
+-- | -- | --
+变量绑定 | let mut x = 5; | 允许修改变量值
+可变引用 | let r = &mut s; | 允许通过引用修改数据
+函数参数 | fn f(s: &mut String) | 函数内可修改参数
+结构体实例 | let mut p = Point { x: 0 }; | 允许修改结构体字段
+模式匹配 | Some(ref mut val) | 匹配时获取可变引用
+闭包 | let mut closure = \|\| {...} | 闭包可修改捕获的变量
+裸指针 | *mut i32 | 不安全代码中修改指针指向的值
+解构绑定 | let (mut a, b) = ... | 解构时指定可变性
+静态变量 | static mut X: u32 = 0; | 全局可变状态（需 unsafe）
+
+</div>
